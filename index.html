@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boutique - YouZin Elegancia</title>
+    <style>
+:root {
+    --primary-color: #6B5B3D;
+    --secondary-color: #7B68EE;
+    --accent-color: #4169E1;
+    --background-light: #F5F3EF;
+    --text-dark: #2C2C2C;
+    --text-light: #666;
+    --white: #FFFFFF;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --container-max-width: 1400px;
+    --header-height: 70px;
+    --topbar-height: 36px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: var(--container-max-width);
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* TOP BAR */
+.top-bar {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: var(--white);
+    height: var(--topbar-height);
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1001;
+}
+
+.top-bar .container {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    align-items: center;
+}
+
+/* MAIN HEADER */
+.main-header {
+    background: var(--white);
+    position: fixed;
+    top: var(--topbar-height);
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    transition: box-shadow 0.2s ease;
+}
+
+.main-header.scrolled {
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 20px;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+}
+
+.hamburger {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--text-dark);
+    position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--text-dark);
+}
+
+.hamburger::before { top: -7px; }
+.hamburger::after { bottom: -7px; }
+
+.logo img {
+    height: 50px;
+    width: auto;
+    object-fit: contain;
+}
+
+.search-bar {
+    flex: 1;
+    max-width: 600px;
+    position: relative;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px 50px 12px 20px;
+    border: 2px solid #E0E0E0;
+    border-radius: 30px;
+    font-size: 15px;
+}
+
+.search-bar button {
+    position: absolute;
+    right: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--primary-color);
+    color: var(--white);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-search-container { display: none; }
+
+.cart-icon button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 8px;
+    position: relative;
+}
+
+.cart-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: var(--primary-color);
+    color: var(--white);
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+/* NAVIGATION */
+.nav-bar {
+    background: var(--white);
+    position: fixed;
+    top: calc(var(--topbar-height) + var(--header-height));
+    left: 0;
+    right: 0;
+    z-index: 999;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.nav-categories {
+    display: flex;
+    list-style: none;
+    overflow-x: auto;
+}
+
+.nav-categories a {
+    display: block;
+    padding: 16px 24px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-categories li.active a {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* HERO */
+.hero-section {
+    margin-top: calc(var(--topbar-height) + var(--header-height) + 53px);
+    height: 600px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hero-content {
+    text-align: center;
+    color: var(--white);
+    padding: 40px 20px;
+    max-width: 1200px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content p {
+    font-size: 20px;
+    margin-bottom: 30px;
+}
+
+.hero-products-carousel {
+    margin: 40px 0;
+    overflow: hidden;
+}
+
+.carousel-track {
+    display: flex;
+    gap: 20px;
+    animation: scroll 30s linear infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.carousel-product-card {
+    min-width: 200px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.carousel-product-card:hover {
+    transform: translateY(-8px);
+}
+
+.carousel-product-image {
+    width: 200px;
+    height: 200px;
+}
+
+.carousel-product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-product-info {
+    padding: 12px;
+}
+
+.carousel-product-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+}
+
+.carousel-product-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--white);
+    color: var(--primary-color);
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 18px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    margin-top: 20px;
+}
+
+/* SECTIONS */
+.featured-section, .products-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-header h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+/* PRODUCTS GRID */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    position: relative;
+    padding-top: 100%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-image img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: var(--primary-color);
+    color: var(--white);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    z-index: 1;
+}
+
+.product-badge.new { background: var(--success-color); }
+.product-badge.sale { background: var(--error-color); }
+
+.product-info {
+    padding: 16px;
+}
+
+.product-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 12px;
+}
+
+.product-price .old-price {
+    font-size: 16px;
+    color: var(--text-light);
+    text-decoration: line-through;
+    margin-left: 8px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: var(--white);
+}
+
+/* MODAL */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s;
+}
+
+.modal.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1999;
+    opacity: 0;
+    visibility: hidden;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: var(--white);
+    border-radius: 16px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    z-index: 2001;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 24px;
+    border-bottom: 1px solid #E0E0E0;
+}
+
+.close-modal {
+    background: none;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.modal-body {
+    overflow-y: auto;
+}
+
+.product-details-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 30px;
+}
+
+.product-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.main-image-container {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.main-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.thumbnail-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.thumbnail-item {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 3px solid transparent;
+}
+
+.thumbnail-item.active {
+    border-color: var(--primary-color);
+}
+
+.thumbnail-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.product-details-info {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.details-price {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.product-full-description {
+    padding: 20px;
+    background: var(--background-light);
+    border-radius: 12px;
+}
+
+.variant-option {
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px solid #E0E0E0;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.variant-option.selected {
+    border-color: var(--primary-color);
+    background: var(--primary-color);
+    color: var(--white);
+}
+
+.product-actions-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.product-actions-details .btn {
+    padding: 16px;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* FOOTER */
+.footer {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--white);
+    padding: 60px 0 20px;
+    margin-top: 60px;
+}
+
+.trust-badges {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.badge-icon { font-size: 36px; }
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-column ul {
+    list-style: none;
+}
+
+.footer-column a {
+    color: var(--white);
+    text-decoration: none;
+    opacity: 0.9;
+}
+
+.social-media {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.social-media a {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@media (max-width: 768px) {
+    .menu-toggle { display: block; }
+    .desktop-search { display: none; }
+    .mobile-search-container { display: block; padding: 12px 0; }
+    .nav-bar { display: none; }
+    .hero-section { height: 500px; }
+    .product-details-container { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+}
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <span>🚚 Livraison rapide dans toutes les régions</span>
+            <span>💵 Paiement à la livraison</span>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header" id="mainHeader">
+        <div class="container header-content">
+            <button class="menu-toggle" id="menuToggle">
+                <span class="hamburger"></span>
+            </button>
+            <div class="logo">
+                <img src="https://images.unsplash.com/photo-1599643477877-530eb83abc8e?w=200&h=100&fit=crop&q=80" alt="YouZin Elegancia Logo">
+            </div>
+            <div class="search-bar desktop-search">
+                <input type="text" placeholder="Rechercher des produits...">
+                <button type="submit">🔍</button>
+            </div>
+            <div class="cart-icon">
+                <button>
+                    🛒
+                    <span class="cart-badge">3</span>
+                </button>
+            </div>
+        </div>
+        <div class="container mobile-search-container">
+            <div class="search-bar mobile-search">
+                <input type="text" placeholder="Rechercher...">
+                <button>🔍</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="container">
+            <ul class="nav-categories">
+                <li class="active"><a href="#">Tous</a></li>
+                <li><a href="#">Mode</a></li>
+                <li><a href="#">Beauté</a></li>
+                <li><a href="#">Maison</a></li>
+                <li><a href="#">Électronique</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Collection Exclusive d'Été</h1>
+            <p>Découvrez nos nouveaux arrivages avec des réductions jusqu'à 50%</p>
+            <div class="hero-products-carousel">
+                <div class="carousel-track" id="heroCarousel"></div>
+            </div>
+            <a href="#products" class="cta-button">Découvrir les produits</a>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Produits en vedette</h2>
+            </div>
+            <div class="products-grid" id="featuredGrid"></div>
+        </div>
+    </section>
+
+    <!-- All Products -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <div class="section-header">
+                <h2>Tous les produits</h2>
+            </div>
+            <div class="products-grid" id="productsGrid"></div>
+        </div>
+    </section>
+
+    <!-- Product Details Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Détails du produit</h3>
+                <button class="close-modal" onclick="closeProductModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="product-details-container" id="productDetails"></div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-overlay" id="modalOverlay" onclick="closeProductModal()"></div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="trust-badges">
+                <div class="badge">
+                    <div class="badge-icon">💵</div>
+                    <div>
+                        <h4>Paiement à la livraison</h4>
+                        <p>100% sécurisé</p>
+                    </div>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">🚚</div>
+                    <div>
+                        <h4>Livraison rapide</h4>
+                        <p>Dans toutes les régions</p>
+                    </div>
+                </div>
+                <div class="badge">
+                    <div class="badge-icon">✓</div>
+                    <div>
+                        <h4>Garantie qualité</h4>
+                        <p>Produits certifiés</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 YouZin Elegancia. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+const products = [
+    {id: 1, name: "Robe Élégante d'Été", price: 3500, oldPrice: 4500, images: ["https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600", "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=600", "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600"], badge: "sale", shortDesc: "Une robe élégante et confortable, parfaite pour l'été.", fullDesc: "Cette magnifique robe d'été combine élégance et confort. Confectionnée dans un tissu léger et respirant.", variants: ["S", "M", "L", "XL"]},
+    {id: 2, name: "Ensemble Cosmétique Premium", price: 2800, images: ["https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600", "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=600", "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600"], badge: "new", shortDesc: "Ensemble de cosmétiques de luxe pour tous vos besoins.", fullDesc: "Formulés avec des ingrédients naturels de haute qualité, ces produits conviennent à tous les types de peau."},
+    {id: 3, name: "Vase Décoratif Moderne", price: 1500, images: ["https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=600", "https://images.unsplash.com/photo-1582735689449-461ab7bb5a64?w=600", "https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=600"], shortDesc: "Vase moderne en céramique.", fullDesc: "Ce vase décoratif moderne apporte une touche d'élégance à n'importe quelle pièce."},
+    {id: 4, name: "Montre Intelligente", price: 5500, oldPrice: 7000, images: ["https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600", "https://images.unsplash.com/photo-1579586337278-3befd40fd17a?w=600", "https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?w=600"], badge: "sale", shortDesc: "Montre intelligente avec suivi de santé.", fullDesc: "Écran AMOLED haute résolution, suivi d'activité 24/7.", variants: ["Noir", "Argent", "Or"]},
+    {id: 5, name: "Sac à Main en Cuir", price: 4200, images: ["https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=600", "https://images.unsplash.com/photo-1591561954557-26941169b49e?w=600", "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=600"], badge: "new", shortDesc: "Sac à main élégant en cuir véritable.", fullDesc: "Ce magnifique sac à main en cuir véritable allie style et fonctionnalité.", variants: ["Marron", "Noir", "Beige"]},
+    {id: 6, name: "Ensemble de Yoga", price: 2300, images: ["https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=600", "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=600", "https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=600"], shortDesc: "Tenue de yoga confortable et respirante.", fullDesc: "Tissu technique respirant qui évacue la transpiration.", variants: ["S", "M", "L"]},
+    {id: 7, name: "Parfum Luxueux", price: 6500, images: ["https://images.unsplash.com/photo-1541643600914-78b084683601?w=600", "https://images.unsplash.com/photo-1588405748880-12d1d2a59db9?w=600", "https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?w=600"], badge: "new", shortDesc: "Parfum de luxe aux notes florales.", fullDesc: "Notes de tête: bergamote et mandarine. Notes de cœur: jasmin et rose.", variants: ["50ml", "100ml"]},
+
